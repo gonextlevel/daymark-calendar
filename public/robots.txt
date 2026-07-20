@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daymark-calendar.pages.dev/sitemap-index.xml

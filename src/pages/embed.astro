@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Embedded booking | Cedar Health" description="Embedded Daymark appointment booking widget." bodyClass="public-shell embed-mode">
+  <main id="main-content" class="booking-layout">
+    <section class="booking-card" aria-label="Embedded appointment booking">
+      <div class="booking-progress"><span class="progress-step active">1 · Visit</span><span class="progress-step">2 · Time</span><span class="progress-step">3 · Details</span></div>
+      <div class="booking-step active" style="display:block">
+        <span class="eyebrow">Cedar Health Studio</span><h2 style="margin-top:.35rem">Book an appointment</h2><p>Choose a service to see live availability.</p>
+        <div class="option-list"><a class="option" href="/book"><span class="avatar" style="background:var(--moss-2)">PT</span><span><strong>Initial assessment</strong><span>Physiotherapy · 60 min</span></span><span class="price">$145</span></a><a class="option" href="/book"><span class="avatar" style="background:#f3e8bb">MT</span><span><strong>Massage therapy</strong><span>Therapeutic massage · 60 min</span></span><span class="price">$120</span></a></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:1.2rem;color:var(--muted);font-size:.7rem"><Icon name="shield" size="sm" />Secure booking by Daymark</div>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Cedar Health Studio',
+  url: 'https://daymark-calendar.pages.dev/book',
+  address: { '@type': 'PostalAddress', streetAddress: '214 Cedar Avenue', addressLocality: 'Portland', addressRegion: 'OR' },
+};
+---
+<Base title="Book an appointment | Cedar Health Studio" description="Book physiotherapy, chiropractic, massage therapy, and virtual care at Cedar Health Studio." schema={schema} bodyClass="public-shell">
+  <header class="public-nav">
+    <a class="brand" href="/book"><span class="brand-mark" aria-hidden="true"></span><span>Cedar Health</span></a>
+    <a class="btn" href="/"><Icon name="calendar" />Staff calendar</a>
+  </header>
+  <main id="main-content" class="booking-layout">
+    <section class="booking-intro">
+      <span class="eyebrow">Online booking · Portland</span>
+      <h1>Care that fits<br/>your actual life.</h1>
+      <p>Choose a visit and a time. No account required, no phone tag, and no maze of dropdowns.</p>
+      <div class="trust-list">
+        <span class="trust-item"><Icon name="clock" />Real-time availability</span>
+        <span class="trust-item"><Icon name="shield" />Private and secure</span>
+        <span class="trust-item"><Icon name="calendar" />Instant calendar invite</span>
+      </div>
+    </section>
+
+    <section class="booking-card" aria-label="Book an appointment">
+      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step active">1 · Visit</span><span class="progress-step">2 · Time</span><span class="progress-step">3 · Details</span></div>
+      <div class="booking-step active" data-step="1">
+        <h2>What brings you in?</h2><p>Pick the visit that best matches what you need.</p>
+        <div class="option-list">
+          <button class="option" data-service="Initial assessment" data-price="$145" data-duration="60 min"><span class="avatar" style="background:var(--moss-2)">PT</span><span><strong>Initial assessment</strong><span>Physiotherapy · 60 min</span></span><span class="price">$145</span></button>
+          <button class="option" data-service="Follow-up treatment" data-price="$95" data-duration="45 min"><span class="avatar" style="background:var(--sky)">FU</span><span><strong>Follow-up treatment</strong><span>Physiotherapy · 45 min</span></span><span class="price">$95</span></button>
+          <button class="option" data-service="Massage therapy" data-price="$120" data-duration="60 min"><span class="avatar" style="background:#f3e8bb">MT</span><span><strong>Massage therapy</strong><span>Therapeutic massage · 60 min</span></span><span class="price">$120</span></button>
+          <button class="option" data-service="Virtual check-in" data-price="$60" data-duration="30 min"><span class="avatar" style="background:var(--signal-soft)"><Icon name="video" /></span><span><strong>Virtual check-in</strong><span>Video visit · 30 min</span></span><span class="price">$60</span></button>
+        </div>
+        <div class="booking-actions"><button class="btn btn-primary" data-next disabled>Choose a time <Icon name="chevronRight" /></button></div>
+      </div>
+
+      <div class="booking-step" data-step="2">
+        <h2>Choose a time</h2><p>Times shown in Pacific time. Your selected provider is Ava Torres.</p>
+        <div class="date-strip">
+          {['Mon|20','Tue|21','Wed|22','Thu|23','Fri|24'].map((d,i) => { const [name,num] = d.split('|'); return <button class:list={['date-option', i===2 && 'selected']} data-date={`${name}, July ${num}`}>{name}<span>{num}</span></button>; })}
+        </div>
+        <div class="eyebrow" style="margin-bottom:.7rem">Wednesday, July 22</div>
+        <div class="time-grid">{['8:30 AM','9:15 AM','10:30 AM','12:00 PM','2:15 PM','3:30 PM'].map(time => <button class="time-option" data-time={time}>{time}</button>)}</div>
+        <div class="booking-actions"><button class="btn" data-back><Icon name="chevronLeft" />Back</button><button class="btn btn-primary" data-next disabled>Continue <Icon name="chevronRight" /></button></div>
+      </div>
+
+      <div class="booking-step" data-step="3">
+        <h2>Almost done.</h2><p>We’ll use this only for your appointment and reminders.</p>
+        <form id="booking-form" class="form-grid">
+          <div class="form-grid two"><div class="field"><label for="first-name">First name</label><input id="first-name" name="firstName" autocomplete="given-name" required /></div><div class="field"><label for="last-name">Last name</label><input id="last-name" name="lastName" autocomplete="family-name" required /></div></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required /></div>
+          <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.78rem;color:var(--muted)"><input type="checkbox" required style="margin-top:.2rem" />I agree to Cedar Health’s cancellation policy and to receive appointment messages.</label>
+          <div class="booking-actions"><button class="btn" type="button" data-back><Icon name="chevronLeft" />Back</button><button class="btn btn-signal" type="submit">Confirm booking</button></div>
+        </form>
+      </div>
+
+      <div class="booking-step" data-step="4">
+        <div class="success-state"><span class="success-mark"><Icon name="check" /></span><span class="eyebrow">You’re booked</span><h2 id="success-title" style="margin-top:.5rem">See you Wednesday.</h2><p id="success-copy">Your confirmation and calendar invite are on the way.</p><a class="btn btn-primary" href="/book" style="margin-top:1rem">Book another visit</a></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const state = { service: '', price: '', duration: '', date: 'Wed, July 22', time: '' };
+    let current = 1;
+    const showStep = (step) => { current = step; document.querySelectorAll('.booking-step').forEach(el => el.classList.toggle('active', Number(el.dataset.step) === step)); document.querySelectorAll('.progress-step').forEach((el, i) => el.classList.toggle('active', i === Math.min(step - 1, 2))); document.querySelector('.booking-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    document.querySelectorAll('[data-service]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-service]').forEach(el => el.classList.remove('selected')); option.classList.add('selected'); state.service = option.dataset.service; state.price = option.dataset.price; state.duration = option.dataset.duration; document.querySelector('[data-step="1"] [data-next]').disabled = false; }));
+    document.querySelectorAll('[data-date]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-date]').forEach(el => el.classList.remove('selected')); option.classList.add('selected'); state.date = option.dataset.date; document.querySelector('[data-step="2"] .eyebrow').textContent = option.dataset.date; }));
+    document.querySelectorAll('[data-time]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-time]').forEach(el => el.classList.remove('selected')); option.classList.add('selected'); state.time = option.dataset.time; document.querySelector('[data-step="2"] [data-next]').disabled = false; }));
+    document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => showStep(current + 1)));
+    document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => showStep(current - 1)));
+    document.querySelector('#booking-form')?.addEventListener('submit', e => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); const booking = { ...state, ...form, id: `DM-${Date.now().toString().slice(-6)}` }; localStorage.setItem('daymark-booking', JSON.stringify(booking)); document.querySelector('#success-title').textContent = `See you ${state.date}.`; document.querySelector('#success-copy').textContent = `${state.service} at ${state.time}. Your confirmation and calendar invite are on the way.`; showStep(4); });
+  </script>
+</Base>

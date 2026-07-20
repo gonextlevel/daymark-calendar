@@ -1,17 +1,185 @@
 ---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Daymark',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: 'A clinic scheduling workspace with online booking, calendar sync, waitlists, and webhooks.',
+};
+
+const appointments = [
+  { day: 1, top: 25, height: 62, tone: 'moss', name: 'Maya Chen', meta: 'Initial assessment · Ava', time: '8:30 AM' },
+  { day: 1, top: 150, height: 85, tone: 'sky', name: 'Noah Williams', meta: 'Physio follow-up · Theo', time: '10:30 AM' },
+  { day: 1, top: 300, height: 58, tone: 'gold', name: 'Lena Ortiz', meta: 'Massage 60 · Jules', time: '1:00 PM' },
+  { day: 2, top: 0, height: 58, tone: 'coral', name: 'Eli Patterson', meta: 'Chiropractic · Theo', time: '8:00 AM' },
+  { day: 2, top: 100, height: 85, tone: 'moss', name: 'Sofia Bennett', meta: 'Initial assessment · Ava', time: '9:30 AM' },
+  { day: 2, top: 250, height: 58, tone: 'sky', name: 'Liam Brooks', meta: 'Virtual follow-up · Ava', time: '12:00 PM' },
+  { day: 2, top: 400, height: 58, tone: 'gold', name: 'Amara Singh', meta: 'Massage 60 · Jules', time: '2:30 PM' },
+  { day: 3, top: 50, height: 58, tone: 'ink', name: 'Team huddle', meta: 'Studio · All providers', time: '9:00 AM' },
+  { day: 3, top: 150, height: 85, tone: 'moss', name: 'James Kim', meta: 'Initial assessment · Ava', time: '10:30 AM' },
+  { day: 3, top: 300, height: 58, tone: 'coral', name: 'Ruby Thompson', meta: 'Chiropractic · Theo', time: '1:00 PM' },
+  { day: 4, top: 75, height: 85, tone: 'gold', name: 'Olivia Martin', meta: 'Massage 90 · Jules', time: '9:30 AM' },
+  { day: 4, top: 250, height: 58, tone: 'sky', name: 'Ben Foster', meta: 'Virtual follow-up · Ava', time: '12:00 PM' },
+  { day: 4, top: 350, height: 85, tone: 'moss', name: 'Nora Hayes', meta: 'Initial assessment · Theo', time: '2:00 PM' },
+  { day: 5, top: 25, height: 58, tone: 'coral', name: 'Aiden Scott', meta: 'Chiropractic · Theo', time: '8:30 AM' },
+  { day: 5, top: 125, height: 85, tone: 'gold', name: 'Harper Davis', meta: 'Massage 90 · Jules', time: '10:00 AM' },
+  { day: 5, top: 300, height: 58, tone: 'moss', name: 'Sam Rivera', meta: 'Physio follow-up · Ava', time: '1:00 PM' },
+];
+const days = [
+  { name: 'Mon', num: 20, load: '72%' },
+  { name: 'Tue', num: 21, load: '88%' },
+  { name: 'Wed', num: 22, load: '65%', today: true },
+  { name: 'Thu', num: 23, load: '81%' },
+  { name: 'Fri', num: 24, load: '69%' },
+];
+const times = ['8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM','7 PM'];
 ---
+<Base title="Daymark — The calm calendar for modern care" description="Coordinate providers, rooms, waitlists, online bookings, reminders, and calendar integrations from one beautifully fast clinic workspace." schema={schema}>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Daymark home"><span class="brand-mark" aria-hidden="true"></span><span>daymark</span></a>
+      <nav class="nav-group">
+        <span class="nav-label">Workspace</span>
+        <a class="nav-link active" href="/" aria-current="page"><Icon name="calendar" /><span>Calendar</span></a>
+        <a class="nav-link" href="#"><Icon name="users" /><span>Clients</span></a>
+        <a class="nav-link" href="#"><Icon name="clock" /><span>Waitlist</span></a>
+        <a class="nav-link" href="/book"><Icon name="link" /><span>Online booking</span></a>
+        <span class="nav-label">Manage</span>
+        <a class="nav-link" href="/integrations"><Icon name="plug" /><span>Integrations</span></a>
+        <a class="nav-link" href="#"><Icon name="chart" /><span>Insights</span></a>
+        <a class="nav-link" href="#"><Icon name="settings" /><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="clinic-switch" aria-label="Current clinic: Cedar Health Studio">
+          <span class="avatar">CH</span><div><strong>Cedar Health</strong><span>Downtown studio</span></div>
+        </div>
+      </div>
+    </aside>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+    <main class="app-main" id="main-content">
+      <header class="topbar">
+        <button class="btn btn-icon btn-quiet mobile-menu" aria-label="Open navigation"><Icon name="menu" /></button>
+        <div class="topbar-title"><span>Workspace</span><strong>Cedar Health Studio</strong></div>
+        <button class="btn search-trigger" id="search-open" aria-label="Open search"><Icon name="search" /><span>Find a client or appointment</span><kbd>⌘ K</kbd></button>
+        <a class="btn btn-icon" href="/integrations" aria-label="Notifications"><Icon name="bell" /></a>
+        <span class="avatar" aria-label="Signed in as Morgan Lee">ML</span>
+      </header>
+
+      <section class="calendar-header" aria-labelledby="calendar-title">
+        <div>
+          <span class="eyebrow">Week 30 · Summer schedule</span>
+          <h1 class="date-title serif" id="calendar-title">July 20—24</h1>
+          <p class="date-sub">Three providers · Downtown · Pacific time</p>
+        </div>
+        <div class="header-actions">
+          <div class="view-switch" aria-label="Calendar view">
+            <button type="button">Day</button><button class="active" type="button">Week</button><button type="button">Month</button>
+          </div>
+          <a class="btn" href="/book"><Icon name="external" />Booking page</a>
+          <button class="btn btn-signal" id="new-appointment"><Icon name="plus" />New appointment</button>
+        </div>
+      </section>
+
+      <section class="insight-strip" aria-label="Schedule insights">
+        <div class="insight"><span class="insight-value">42</span><span class="insight-copy">appointments<br/>this week</span></div>
+        <div class="insight"><span class="insight-value">3</span><span class="insight-copy">openings match<br/>your waitlist</span></div>
+        <div class="insight"><div style="width:100%"><div style="display:flex;justify-content:space-between;gap:1rem"><strong style="font-size:.8rem">Weekly capacity</strong><span class="eyebrow">78%</span></div><div class="capacity-track"><span></span></div></div></div>
+      </section>
+
+      <section class="calendar-frame" aria-label="Weekly appointment calendar">
+        <div class="calendar-toolbar">
+          <button class="btn" type="button" id="today-button">Today</button>
+          <div class="date-nav"><button class="btn btn-icon" type="button" aria-label="Previous week"><Icon name="chevronLeft" /></button><button class="btn btn-icon" type="button" aria-label="Next week"><Icon name="chevronRight" /></button></div>
+          <span class="pill"><span class="dot" style="color:var(--moss)"></span>All appointments</span>
+          <span class="pill"><Icon name="video" size="sm" />Virtual included</span>
+          <div class="toolbar-spacer"></div>
+          <div class="provider-filter" aria-label="Showing all three providers"><span class="avatar" style="background:#d7e8eb">AT</span><span class="avatar" style="background:#f3e8bb">JR</span><span class="avatar" style="background:#f6d6cc">TK</span></div>
+          <button class="btn btn-icon" type="button" aria-label="Calendar filters"><Icon name="settings" /></button>
+        </div>
+
+        <div class="calendar-scroll">
+          <div class="week-grid">
+            <div class="week-head">
+              <div class="corner-cell"></div>
+              {days.map(day => <div class:list={['day-head', day.today && 'today']}><span class="load">{day.load}</span><span class="weekday">{day.name}</span><span class="daynum">{day.num}</span></div>)}
+            </div>
+            <div class="time-axis">{times.map((time, index) => <span class="time-label" style={`top:${index * 50}px`}>{time}</span>)}</div>
+            {[1,2,3,4,5].map(day => <div class="day-column" data-day={day}>{appointments.filter(a => a.day === day).map(a => <button class:list={['appointment',a.tone]} draggable="true" style={`top:${a.top}px;height:${a.height}px`} data-name={a.name} data-time={a.time} data-meta={a.meta}><i class="status"></i><strong>{a.name}</strong><span>{a.time} · {a.meta}</span></button>)}</div>)}
+            <div class="now-line" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="agenda-mobile">
+          {days.slice(0,3).map(day => <section class="agenda-day"><div class="agenda-date"><strong>{day.name} {day.num}</strong>{day.today && <span class="pill" style="color:var(--signal)">Today</span>}</div>{appointments.filter(a=>a.day === days.indexOf(day)+1).map(a => <button class="agenda-item" data-name={a.name} data-time={a.time} data-meta={a.meta} style="width:100%;border:0;background:transparent;text-align:left"><time>{a.time}</time><span class="agenda-card"><strong>{a.name}</strong><span>{a.meta}</span></span></button>)}</section>)}
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="appointment-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-head"><div><span class="eyebrow">Quick add</span><h2 id="drawer-title">New appointment</h2></div><button class="btn btn-icon" data-close-drawer aria-label="Close dialog"><Icon name="close" /></button></div>
+      <form id="appointment-form">
+        <div class="form-grid">
+          <div class="field"><label for="client-name">Client</label><input id="client-name" name="client" autocomplete="name" placeholder="Search or add a client" required /></div>
+          <div class="field"><label for="service">Service</label><select id="service" name="service"><option>Initial assessment · 60 min</option><option>Physio follow-up · 45 min</option><option>Massage therapy · 60 min</option><option>Virtual follow-up · 30 min</option></select></div>
+          <div class="form-grid two"><div class="field"><label for="date">Date</label><input id="date" name="date" type="date" value="2026-07-22" required /></div><div class="field"><label for="time">Start time</label><input id="time" name="time" type="time" value="15:30" required /></div></div>
+          <div class="field"><label for="provider">Provider</label><select id="provider" name="provider"><option>Ava Torres</option><option>Theo Kim</option><option>Jules Reed</option></select></div>
+          <div class="field"><label for="notes">Private schedule note</label><textarea id="notes" name="notes" placeholder="Optional context for your team"></textarea></div>
+          <div class="form-note">Confirmation, intake form, and the 24-hour reminder will be sent automatically. Webhook subscribers receive <strong>appointment.created</strong>.</div>
+        </div>
+        <div class="drawer-actions"><button type="button" class="btn" data-close-drawer>Cancel</button><button class="btn btn-primary" type="submit">Create appointment</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="drawer">
+      <div class="drawer-head"><div><span class="eyebrow">Appointment</span><h2 id="detail-title">Client name</h2></div><button class="btn btn-icon" data-close-detail aria-label="Close dialog"><Icon name="close" /></button></div>
+      <div class="settings-card" style="margin-bottom:1rem"><span class="eyebrow">When</span><p id="detail-time" style="font-size:1.1rem;font-weight:700;margin:.3rem 0"></p><span id="detail-meta" style="color:var(--muted)"></span></div>
+      <div class="settings-card"><span class="eyebrow">Visit readiness</span><div class="trust-list" style="margin-top:1rem"><span class="trust-item"><Icon name="check" />Intake form complete</span><span class="trust-item"><Icon name="check" />Card on file</span><span class="trust-item"><Icon name="bell" />Reminder scheduled</span></div></div>
+      <div class="drawer-actions"><button class="btn">Reschedule</button><button class="btn btn-primary">Open client</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="command-modal" role="dialog" aria-modal="true" aria-label="Search Daymark">
+    <div class="command-modal"><input class="command-input" id="command-input" placeholder="Search clients, appointments, or actions…" aria-label="Search" /><div class="command-results"><button class="command-result" data-command="new"><span class="avatar" style="background:var(--signal-soft)"><Icon name="plus" /></span><span><strong>Create an appointment</strong><small>New booking for an existing or new client</small></span></button><a class="command-result" href="/book"><span class="avatar" style="background:var(--moss-2)"><Icon name="link" /></span><span><strong>Open public booking page</strong><small>Preview what your clients see</small></span></a><a class="command-result" href="/integrations"><span class="avatar" style="background:var(--sky)"><Icon name="plug" /></span><span><strong>Manage integrations</strong><small>Calendars, automation, and webhooks</small></span></a></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Appointment created</div>
+
+  <script>
+    const newButton = document.querySelector('#new-appointment');
+    const drawer = document.querySelector('#appointment-drawer');
+    const detail = document.querySelector('#detail-drawer');
+    const command = document.querySelector('#command-modal');
+    const searchButton = document.querySelector('#search-open');
+    const toast = document.querySelector('#toast');
+    const openDrawer = () => { drawer?.classList.add('open'); setTimeout(() => document.querySelector('#client-name')?.focus(), 20); };
+    const closeDrawer = () => drawer?.classList.remove('open');
+    const closeDetail = () => detail?.classList.remove('open');
+    const openCommand = () => { command?.classList.add('open'); setTimeout(() => document.querySelector('#command-input')?.focus(), 20); };
+    const closeCommand = () => command?.classList.remove('open');
+    const showToast = (message) => { if (!toast) return; toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); };
+    newButton?.addEventListener('click', openDrawer);
+    document.querySelectorAll('[data-close-drawer]').forEach(el => el.addEventListener('click', closeDrawer));
+    document.querySelectorAll('[data-close-detail]').forEach(el => el.addEventListener('click', closeDetail));
+    drawer?.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
+    detail?.addEventListener('click', e => { if (e.target === detail) closeDetail(); });
+    searchButton?.addEventListener('click', openCommand);
+    command?.addEventListener('click', e => { if (e.target === command) closeCommand(); });
+    document.querySelector('[data-command="new"]')?.addEventListener('click', () => { closeCommand(); openDrawer(); });
+    document.querySelector('#appointment-form')?.addEventListener('submit', e => { e.preventDefault(); const data = new FormData(e.currentTarget); localStorage.setItem('daymark-last-appointment', JSON.stringify(Object.fromEntries(data))); closeDrawer(); showToast('Appointment created · Confirmation queued'); e.currentTarget.reset(); });
+    const appointmentButtons = document.querySelectorAll('.appointment, .agenda-item');
+    appointmentButtons.forEach(button => button.addEventListener('click', () => { document.querySelector('#detail-title').textContent = button.dataset.name; document.querySelector('#detail-time').textContent = `${button.dataset.time} · Wednesday, July 22`; document.querySelector('#detail-meta').textContent = button.dataset.meta; detail?.classList.add('open'); }));
+    document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommand(); } if (e.key === 'Escape') { closeCommand(); closeDrawer(); closeDetail(); } if (e.key.toLowerCase() === 'n' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName || '')) openDrawer(); });
+    let dragged;
+    document.querySelectorAll('.appointment').forEach(card => card.addEventListener('dragstart', () => { dragged = card; }));
+    document.querySelectorAll('.day-column').forEach(col => { col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('dragover'); }); col.addEventListener('dragleave', () => col.classList.remove('dragover')); col.addEventListener('drop', e => { e.preventDefault(); col.classList.remove('dragover'); if (dragged) { const rect = col.getBoundingClientRect(); dragged.style.top = `${Math.max(0, Math.min(540, Math.round((e.clientY - rect.top) / 25) * 25))}px`; col.appendChild(dragged); showToast('Appointment moved · Client notification drafted'); } }); });
+    document.querySelector('#today-button')?.addEventListener('click', () => showToast('You are viewing the current week'));
+    document.querySelectorAll('.view-switch button').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.view-switch button').forEach(b => b.classList.remove('active')); button.classList.add('active'); showToast(`${button.textContent} view selected`); }));
+  </script>
+</Base>

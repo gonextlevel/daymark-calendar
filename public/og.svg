@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4f1e9"/>
+  <path d="M0 0h1200v28H0z" fill="#14211d"/>
+  <circle cx="1050" cy="105" r="230" fill="#d9e7df"/>
+  <circle cx="1025" cy="430" r="170" fill="#f7d8cd"/>
+  <g transform="translate(72 72)">
+    <circle cx="24" cy="24" r="22" fill="#14211d"/>
+    <path d="M24 12v24M12 24h24" stroke="#e75732" stroke-width="6" stroke-linecap="round"/>
+    <text x="62" y="34" font-family="DM Sans, sans-serif" font-size="28" font-weight="700" fill="#14211d">daymark</text>
+  </g>
+  <text x="72" y="250" font-family="Georgia, serif" font-size="92" font-weight="700" letter-spacing="-4" fill="#14211d">A calmer way to</text>
+  <text x="72" y="342" font-family="Georgia, serif" font-size="92" font-weight="700" letter-spacing="-4" fill="#14211d">run your day.</text>
+  <text x="78" y="410" font-family="DM Sans, sans-serif" font-size="26" fill="#52615b">Booking, schedules, waitlists, and workflows—beautifully in sync.</text>
+  <g transform="translate(78 480)">
+    <rect width="260" height="64" rx="16" fill="#14211d"/>
+    <text x="130" y="41" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="21" font-weight="700" fill="#fff">Own your calendar</text>
+  </g>
+</svg>

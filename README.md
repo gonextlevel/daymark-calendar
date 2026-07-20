@@ -1,43 +1,35 @@
-# Astro Starter Kit: Minimal
+# Daymark Calendar
+
+Daymark is a modern clinic scheduling experience built to make staff calendars and patient self-booking feel effortless.
+
+## Included
+
+- Responsive weekly calendar with mobile agenda view
+- Fast appointment creation, search, detail view, and drag-to-reschedule
+- Three-step public booking flow with device-local demo persistence
+- Standalone booking URL and responsive iframe embed
+- Integration center for Google, Outlook, Apple, Zapier, Make, and Slack
+- Webhook configuration surface with standard appointment, client, waitlist, and payment events
+- SEO metadata, JSON-LD, sitemap, robots.txt, social card, and custom 404
+- WCAG-oriented keyboard navigation, touch targets, contrast, and reduced-motion handling
+
+## Local development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Production build:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deployment
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The static `dist` output is configured for Cloudflare Pages through `wrangler.toml`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Production notes
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+This repository is a high-fidelity frontend product prototype. The webhook screen, booking persistence, patient records, payments, authentication, and regulatory controls require a production API and secure data layer before handling real patient information.
