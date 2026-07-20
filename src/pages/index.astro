@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import StaffShell from '../components/StaffShell.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -12,22 +13,22 @@ const schema = {
 };
 
 const appointments = [
-  { day: 1, top: 25, height: 62, tone: 'moss', name: 'Maya Chen', meta: 'Initial assessment · Ava', time: '8:30 AM' },
-  { day: 1, top: 150, height: 85, tone: 'sky', name: 'Noah Williams', meta: 'Physio follow-up · Theo', time: '10:30 AM' },
-  { day: 1, top: 300, height: 58, tone: 'gold', name: 'Lena Ortiz', meta: 'Massage 60 · Jules', time: '1:00 PM' },
-  { day: 2, top: 0, height: 58, tone: 'coral', name: 'Eli Patterson', meta: 'Chiropractic · Theo', time: '8:00 AM' },
-  { day: 2, top: 100, height: 85, tone: 'moss', name: 'Sofia Bennett', meta: 'Initial assessment · Ava', time: '9:30 AM' },
-  { day: 2, top: 250, height: 58, tone: 'sky', name: 'Liam Brooks', meta: 'Virtual follow-up · Ava', time: '12:00 PM' },
-  { day: 2, top: 400, height: 58, tone: 'gold', name: 'Amara Singh', meta: 'Massage 60 · Jules', time: '2:30 PM' },
-  { day: 3, top: 50, height: 58, tone: 'ink', name: 'Team huddle', meta: 'Studio · All providers', time: '9:00 AM' },
-  { day: 3, top: 150, height: 85, tone: 'moss', name: 'James Kim', meta: 'Initial assessment · Ava', time: '10:30 AM' },
-  { day: 3, top: 300, height: 58, tone: 'coral', name: 'Ruby Thompson', meta: 'Chiropractic · Theo', time: '1:00 PM' },
-  { day: 4, top: 75, height: 85, tone: 'gold', name: 'Olivia Martin', meta: 'Massage 90 · Jules', time: '9:30 AM' },
-  { day: 4, top: 250, height: 58, tone: 'sky', name: 'Ben Foster', meta: 'Virtual follow-up · Ava', time: '12:00 PM' },
-  { day: 4, top: 350, height: 85, tone: 'moss', name: 'Nora Hayes', meta: 'Initial assessment · Theo', time: '2:00 PM' },
-  { day: 5, top: 25, height: 58, tone: 'coral', name: 'Aiden Scott', meta: 'Chiropractic · Theo', time: '8:30 AM' },
-  { day: 5, top: 125, height: 85, tone: 'gold', name: 'Harper Davis', meta: 'Massage 90 · Jules', time: '10:00 AM' },
-  { day: 5, top: 300, height: 58, tone: 'moss', name: 'Sam Rivera', meta: 'Physio follow-up · Ava', time: '1:00 PM' },
+  { day: 1, date: 'Monday, July 20', top: 25, height: 62, tone: 'moss', provider: 'ava', name: 'Maya Chen', meta: 'Initial assessment · Ava', time: '8:30 AM' },
+  { day: 1, date: 'Monday, July 20', top: 150, height: 85, tone: 'sky', provider: 'theo', name: 'Noah Williams', meta: 'Physio follow-up · Theo', time: '10:30 AM' },
+  { day: 1, date: 'Monday, July 20', top: 300, height: 58, tone: 'gold', provider: 'jules', name: 'Lena Ortiz', meta: 'Massage 60 · Jules', time: '1:00 PM' },
+  { day: 2, date: 'Tuesday, July 21', top: 0, height: 58, tone: 'coral', provider: 'theo', name: 'Eli Patterson', meta: 'Chiropractic · Theo', time: '8:00 AM' },
+  { day: 2, date: 'Tuesday, July 21', top: 100, height: 85, tone: 'moss', provider: 'ava', name: 'Sofia Bennett', meta: 'Initial assessment · Ava', time: '9:30 AM' },
+  { day: 2, date: 'Tuesday, July 21', top: 250, height: 58, tone: 'sky', provider: 'ava', name: 'Liam Brooks', meta: 'Virtual follow-up · Ava', time: '12:00 PM', virtual: true },
+  { day: 2, date: 'Tuesday, July 21', top: 400, height: 58, tone: 'gold', provider: 'jules', name: 'Amara Singh', meta: 'Massage 60 · Jules', time: '2:30 PM' },
+  { day: 3, date: 'Wednesday, July 22', top: 50, height: 58, tone: 'ink', provider: 'all', name: 'Team huddle', meta: 'Studio · All providers', time: '9:00 AM' },
+  { day: 3, date: 'Wednesday, July 22', top: 150, height: 85, tone: 'moss', provider: 'ava', name: 'James Kim', meta: 'Initial assessment · Ava', time: '10:30 AM' },
+  { day: 3, date: 'Wednesday, July 22', top: 300, height: 58, tone: 'coral', provider: 'theo', name: 'Ruby Thompson', meta: 'Chiropractic · Theo', time: '1:00 PM' },
+  { day: 4, date: 'Thursday, July 23', top: 75, height: 85, tone: 'gold', provider: 'jules', name: 'Olivia Martin', meta: 'Massage 90 · Jules', time: '9:30 AM' },
+  { day: 4, date: 'Thursday, July 23', top: 250, height: 58, tone: 'sky', provider: 'ava', name: 'Ben Foster', meta: 'Virtual follow-up · Ava', time: '12:00 PM', virtual: true },
+  { day: 4, date: 'Thursday, July 23', top: 350, height: 85, tone: 'moss', provider: 'theo', name: 'Nora Hayes', meta: 'Initial assessment · Theo', time: '2:00 PM' },
+  { day: 5, date: 'Friday, July 24', top: 25, height: 58, tone: 'coral', provider: 'theo', name: 'Aiden Scott', meta: 'Chiropractic · Theo', time: '8:30 AM' },
+  { day: 5, date: 'Friday, July 24', top: 125, height: 85, tone: 'gold', provider: 'jules', name: 'Harper Davis', meta: 'Massage 90 · Jules', time: '10:00 AM' },
+  { day: 5, date: 'Friday, July 24', top: 300, height: 58, tone: 'moss', provider: 'ava', name: 'Sam Rivera', meta: 'Physio follow-up · Ava', time: '1:00 PM' },
 ];
 const days = [
   { name: 'Mon', num: 20, load: '72%' },
@@ -39,98 +40,70 @@ const days = [
 const times = ['8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM','7 PM'];
 ---
 <Base title="Daymark — The calm calendar for modern care" description="Coordinate providers, rooms, waitlists, online bookings, reminders, and calendar integrations from one beautifully fast clinic workspace." schema={schema}>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Primary navigation">
-      <a class="brand" href="/" aria-label="Daymark home"><span class="brand-mark" aria-hidden="true"></span><span>daymark</span></a>
-      <nav class="nav-group">
-        <span class="nav-label">Workspace</span>
-        <a class="nav-link active" href="/" aria-current="page"><Icon name="calendar" /><span>Calendar</span></a>
-        <a class="nav-link" href="#"><Icon name="users" /><span>Clients</span></a>
-        <a class="nav-link" href="#"><Icon name="clock" /><span>Waitlist</span></a>
-        <a class="nav-link" href="/book"><Icon name="link" /><span>Online booking</span></a>
-        <span class="nav-label">Manage</span>
-        <a class="nav-link" href="/integrations"><Icon name="plug" /><span>Integrations</span></a>
-        <a class="nav-link" href="#"><Icon name="chart" /><span>Insights</span></a>
-        <a class="nav-link" href="#"><Icon name="settings" /><span>Settings</span></a>
-      </nav>
-      <div class="sidebar-foot">
-        <div class="clinic-switch" aria-label="Current clinic: Cedar Health Studio">
-          <span class="avatar">CH</span><div><strong>Cedar Health</strong><span>Downtown studio</span></div>
+  <StaffShell active="calendar">
+    <section class="calendar-header" aria-labelledby="calendar-title">
+      <div>
+        <span class="eyebrow" data-week-label>Week 30 · Summer schedule</span>
+        <h1 class="date-title serif" id="calendar-title" data-date-title>July 20—24</h1>
+        <p class="date-sub">Three providers · Downtown · Pacific time</p>
+      </div>
+      <div class="header-actions">
+        <span class="pill"><Icon name="calendar" size="sm" />Week view</span>
+        <a class="btn" href="/book" target="_blank" rel="noopener"><Icon name="external" />Preview booking page</a>
+        <button class="btn btn-signal" id="new-appointment" type="button"><Icon name="plus" />New appointment</button>
+      </div>
+    </section>
+
+    <section class="insight-strip" aria-label="Schedule insights">
+      <div class="insight"><span class="insight-value">42</span><span class="insight-copy">appointments<br/>this week</span></div>
+      <div class="insight"><span class="insight-value">3</span><span class="insight-copy">openings match<br/>your waitlist</span></div>
+      <div class="insight"><div style="width:100%"><div style="display:flex;justify-content:space-between;gap:1rem"><strong style="font-size:.8rem">Weekly capacity</strong><span class="eyebrow">78%</span></div><div class="capacity-track"><span></span></div></div></div>
+    </section>
+
+    <section class="calendar-frame" aria-label="Weekly appointment calendar">
+      <div class="calendar-toolbar">
+        <button class="btn" type="button" id="today-button">Today</button>
+        <div class="date-nav"><button class="btn btn-icon" type="button" aria-label="Previous week" data-week-nav="previous"><Icon name="chevronLeft" /></button><button class="btn btn-icon" type="button" aria-label="Next week" data-week-nav="next"><Icon name="chevronRight" /></button></div>
+        <span class="pill"><span class="dot" style="color:var(--moss)"></span>All appointments</span>
+        <button class="pill" type="button" aria-pressed="false" data-virtual-filter><Icon name="video" size="sm" />Virtual only</button>
+        <div class="toolbar-spacer"></div>
+        <div class="provider-filter" aria-label="Filter by provider">
+          <button class="avatar" type="button" style="background:#d7e8eb" aria-label="Show Ava Torres" aria-pressed="true" data-provider-filter="ava">AT</button>
+          <button class="avatar" type="button" style="background:#f3e8bb" aria-label="Show Jules Reed" aria-pressed="true" data-provider-filter="jules">JR</button>
+          <button class="avatar" type="button" style="background:#f6d6cc" aria-label="Show Theo Kim" aria-pressed="true" data-provider-filter="theo">TK</button>
         </div>
       </div>
-    </aside>
 
-    <main class="app-main" id="main-content">
-      <header class="topbar">
-        <button class="btn btn-icon btn-quiet mobile-menu" aria-label="Open navigation"><Icon name="menu" /></button>
-        <div class="topbar-title"><span>Workspace</span><strong>Cedar Health Studio</strong></div>
-        <button class="btn search-trigger" id="search-open" aria-label="Open search"><Icon name="search" /><span>Find a client or appointment</span><kbd>⌘ K</kbd></button>
-        <a class="btn btn-icon" href="/integrations" aria-label="Notifications"><Icon name="bell" /></a>
-        <span class="avatar" aria-label="Signed in as Morgan Lee">ML</span>
-      </header>
-
-      <section class="calendar-header" aria-labelledby="calendar-title">
-        <div>
-          <span class="eyebrow">Week 30 · Summer schedule</span>
-          <h1 class="date-title serif" id="calendar-title">July 20—24</h1>
-          <p class="date-sub">Three providers · Downtown · Pacific time</p>
-        </div>
-        <div class="header-actions">
-          <div class="view-switch" aria-label="Calendar view">
-            <button type="button">Day</button><button class="active" type="button">Week</button><button type="button">Month</button>
+      <div class="calendar-scroll" data-calendar-content>
+        <div class="week-grid">
+          <div class="week-head">
+            <div class="corner-cell"></div>
+            {days.map((day,index) => <div class:list={['day-head', day.today && 'today']} data-day-head={index}><span class="load">{day.load}</span><span class="weekday">{day.name}</span><span class="daynum">{day.num}</span></div>)}
           </div>
-          <a class="btn" href="/book"><Icon name="external" />Booking page</a>
-          <button class="btn btn-signal" id="new-appointment"><Icon name="plus" />New appointment</button>
+          <div class="time-axis">{times.map((time, index) => <span class="time-label" style={`top:${index * 50}px`}>{time}</span>)}</div>
+          {[1,2,3,4,5].map(day => <div class="day-column" data-day={day}>{appointments.filter(a => a.day === day).map(a => <button class:list={['appointment',a.tone]} draggable="true" style={`top:${a.top}px;height:${a.height}px`} data-name={a.name} data-time={a.time} data-date={a.date} data-meta={a.meta} data-provider={a.provider} data-virtual={Boolean(a.virtual)}><i class="status"></i><strong>{a.name}</strong><span>{a.time} · {a.meta}</span></button>)}</div>)}
+          <div class="now-line" aria-hidden="true"></div>
         </div>
-      </section>
+      </div>
 
-      <section class="insight-strip" aria-label="Schedule insights">
-        <div class="insight"><span class="insight-value">42</span><span class="insight-copy">appointments<br/>this week</span></div>
-        <div class="insight"><span class="insight-value">3</span><span class="insight-copy">openings match<br/>your waitlist</span></div>
-        <div class="insight"><div style="width:100%"><div style="display:flex;justify-content:space-between;gap:1rem"><strong style="font-size:.8rem">Weekly capacity</strong><span class="eyebrow">78%</span></div><div class="capacity-track"><span></span></div></div></div>
-      </section>
-
-      <section class="calendar-frame" aria-label="Weekly appointment calendar">
-        <div class="calendar-toolbar">
-          <button class="btn" type="button" id="today-button">Today</button>
-          <div class="date-nav"><button class="btn btn-icon" type="button" aria-label="Previous week"><Icon name="chevronLeft" /></button><button class="btn btn-icon" type="button" aria-label="Next week"><Icon name="chevronRight" /></button></div>
-          <span class="pill"><span class="dot" style="color:var(--moss)"></span>All appointments</span>
-          <span class="pill"><Icon name="video" size="sm" />Virtual included</span>
-          <div class="toolbar-spacer"></div>
-          <div class="provider-filter" aria-label="Showing all three providers"><span class="avatar" style="background:#d7e8eb">AT</span><span class="avatar" style="background:#f3e8bb">JR</span><span class="avatar" style="background:#f6d6cc">TK</span></div>
-          <button class="btn btn-icon" type="button" aria-label="Calendar filters"><Icon name="settings" /></button>
-        </div>
-
-        <div class="calendar-scroll">
-          <div class="week-grid">
-            <div class="week-head">
-              <div class="corner-cell"></div>
-              {days.map(day => <div class:list={['day-head', day.today && 'today']}><span class="load">{day.load}</span><span class="weekday">{day.name}</span><span class="daynum">{day.num}</span></div>)}
-            </div>
-            <div class="time-axis">{times.map((time, index) => <span class="time-label" style={`top:${index * 50}px`}>{time}</span>)}</div>
-            {[1,2,3,4,5].map(day => <div class="day-column" data-day={day}>{appointments.filter(a => a.day === day).map(a => <button class:list={['appointment',a.tone]} draggable="true" style={`top:${a.top}px;height:${a.height}px`} data-name={a.name} data-time={a.time} data-meta={a.meta}><i class="status"></i><strong>{a.name}</strong><span>{a.time} · {a.meta}</span></button>)}</div>)}
-            <div class="now-line" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="agenda-mobile">
-          {days.slice(0,3).map(day => <section class="agenda-day"><div class="agenda-date"><strong>{day.name} {day.num}</strong>{day.today && <span class="pill" style="color:var(--signal)">Today</span>}</div>{appointments.filter(a=>a.day === days.indexOf(day)+1).map(a => <button class="agenda-item" data-name={a.name} data-time={a.time} data-meta={a.meta} style="width:100%;border:0;background:transparent;text-align:left"><time>{a.time}</time><span class="agenda-card"><strong>{a.name}</strong><span>{a.meta}</span></span></button>)}</section>)}
-        </div>
-      </section>
-    </main>
-  </div>
+      <div class="agenda-mobile" data-calendar-content>
+        {days.slice(0,3).map((day,index) => <section class="agenda-day"><div class="agenda-date"><strong data-mobile-date={index}>{day.name} {day.num}</strong>{day.today && <span class="pill" style="color:var(--signal)">Today</span>}</div>{appointments.filter(a=>a.day === index+1).map(a => <button class="agenda-item" data-name={a.name} data-time={a.time} data-date={a.date} data-meta={a.meta} data-provider={a.provider} data-virtual={Boolean(a.virtual)} style="width:100%;border:0;background:transparent;text-align:left"><time>{a.time}</time><span class="agenda-card"><strong>{a.name}</strong><span>{a.meta}</span></span></button>)}</section>)}
+      </div>
+      <div class="empty-state" data-calendar-empty hidden><span class="eyebrow">Open week</span><h2 class="serif" style="font-size:2rem;margin:.5rem 0">No appointments scheduled.</h2><p style="margin:0">This demo week is clear. Return to Today to see the active schedule.</p></div>
+    </section>
+  </StaffShell>
 
   <div class="drawer-backdrop" id="appointment-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="drawer">
-      <div class="drawer-head"><div><span class="eyebrow">Quick add</span><h2 id="drawer-title">New appointment</h2></div><button class="btn btn-icon" data-close-drawer aria-label="Close dialog"><Icon name="close" /></button></div>
+    <div class="drawer" data-focus-scope>
+      <div class="drawer-head"><div><span class="eyebrow">Quick add</span><h2 id="drawer-title">New appointment</h2></div><button class="btn btn-icon" type="button" data-close-drawer aria-label="Close dialog"><Icon name="close" /></button></div>
       <form id="appointment-form">
         <div class="form-grid">
-          <div class="field"><label for="client-name">Client</label><input id="client-name" name="client" autocomplete="name" placeholder="Search or add a client" required /></div>
+          <div class="field"><label for="client-name">Client</label><input id="client-name" name="client" autocomplete="name" placeholder="Search or add a client…" required /></div>
           <div class="field"><label for="service">Service</label><select id="service" name="service"><option>Initial assessment · 60 min</option><option>Physio follow-up · 45 min</option><option>Massage therapy · 60 min</option><option>Virtual follow-up · 30 min</option></select></div>
           <div class="form-grid two"><div class="field"><label for="date">Date</label><input id="date" name="date" type="date" value="2026-07-22" required /></div><div class="field"><label for="time">Start time</label><input id="time" name="time" type="time" value="15:30" required /></div></div>
           <div class="field"><label for="provider">Provider</label><select id="provider" name="provider"><option>Ava Torres</option><option>Theo Kim</option><option>Jules Reed</option></select></div>
-          <div class="field"><label for="notes">Private schedule note</label><textarea id="notes" name="notes" placeholder="Optional context for your team"></textarea></div>
-          <div class="form-note">Confirmation, intake form, and the 24-hour reminder will be sent automatically. Webhook subscribers receive <strong>appointment.created</strong>.</div>
+          <div class="field"><label for="notes">Private schedule note</label><textarea id="notes" name="notes" placeholder="Optional context for your team…"></textarea></div>
+          <div class="form-note">Confirmation, intake form, and the 24-hour reminder will be queued automatically.</div>
         </div>
         <div class="drawer-actions"><button type="button" class="btn" data-close-drawer>Cancel</button><button class="btn btn-primary" type="submit">Create appointment</button></div>
       </form>
@@ -138,16 +111,12 @@ const times = ['8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM'
   </div>
 
   <div class="drawer-backdrop" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <div class="drawer">
-      <div class="drawer-head"><div><span class="eyebrow">Appointment</span><h2 id="detail-title">Client name</h2></div><button class="btn btn-icon" data-close-detail aria-label="Close dialog"><Icon name="close" /></button></div>
+    <div class="drawer" data-focus-scope>
+      <div class="drawer-head"><div><span class="eyebrow">Appointment</span><h2 id="detail-title">Client name</h2></div><button class="btn btn-icon" type="button" data-close-detail aria-label="Close dialog"><Icon name="close" /></button></div>
       <div class="settings-card" style="margin-bottom:1rem"><span class="eyebrow">When</span><p id="detail-time" style="font-size:1.1rem;font-weight:700;margin:.3rem 0"></p><span id="detail-meta" style="color:var(--muted)"></span></div>
       <div class="settings-card"><span class="eyebrow">Visit readiness</span><div class="trust-list" style="margin-top:1rem"><span class="trust-item"><Icon name="check" />Intake form complete</span><span class="trust-item"><Icon name="check" />Card on file</span><span class="trust-item"><Icon name="bell" />Reminder scheduled</span></div></div>
-      <div class="drawer-actions"><button class="btn">Reschedule</button><button class="btn btn-primary">Open client</button></div>
+      <div class="drawer-actions"><button class="btn" type="button" data-reschedule>Reschedule</button><a class="btn btn-primary" href="/clients">Open client</a></div>
     </div>
-  </div>
-
-  <div class="modal-backdrop" id="command-modal" role="dialog" aria-modal="true" aria-label="Search Daymark">
-    <div class="command-modal"><input class="command-input" id="command-input" placeholder="Search clients, appointments, or actions…" aria-label="Search" /><div class="command-results"><button class="command-result" data-command="new"><span class="avatar" style="background:var(--signal-soft)"><Icon name="plus" /></span><span><strong>Create an appointment</strong><small>New booking for an existing or new client</small></span></button><a class="command-result" href="/book"><span class="avatar" style="background:var(--moss-2)"><Icon name="link" /></span><span><strong>Open public booking page</strong><small>Preview what your clients see</small></span></a><a class="command-result" href="/integrations"><span class="avatar" style="background:var(--sky)"><Icon name="plug" /></span><span><strong>Manage integrations</strong><small>Calendars, automation, and webhooks</small></span></a></div></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite">Appointment created</div>
 
@@ -155,31 +124,97 @@ const times = ['8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM'
     const newButton = document.querySelector('#new-appointment');
     const drawer = document.querySelector('#appointment-drawer');
     const detail = document.querySelector('#detail-drawer');
-    const command = document.querySelector('#command-modal');
-    const searchButton = document.querySelector('#search-open');
     const toast = document.querySelector('#toast');
-    const openDrawer = () => { drawer?.classList.add('open'); setTimeout(() => document.querySelector('#client-name')?.focus(), 20); };
-    const closeDrawer = () => drawer?.classList.remove('open');
-    const closeDetail = () => detail?.classList.remove('open');
-    const openCommand = () => { command?.classList.add('open'); setTimeout(() => document.querySelector('#command-input')?.focus(), 20); };
-    const closeCommand = () => command?.classList.remove('open');
-    const showToast = (message) => { if (!toast) return; toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); };
-    newButton?.addEventListener('click', openDrawer);
-    document.querySelectorAll('[data-close-drawer]').forEach(el => el.addEventListener('click', closeDrawer));
-    document.querySelectorAll('[data-close-detail]').forEach(el => el.addEventListener('click', closeDetail));
-    drawer?.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
-    detail?.addEventListener('click', e => { if (e.target === detail) closeDetail(); });
-    searchButton?.addEventListener('click', openCommand);
-    command?.addEventListener('click', e => { if (e.target === command) closeCommand(); });
-    document.querySelector('[data-command="new"]')?.addEventListener('click', () => { closeCommand(); openDrawer(); });
-    document.querySelector('#appointment-form')?.addEventListener('submit', e => { e.preventDefault(); const data = new FormData(e.currentTarget); localStorage.setItem('daymark-last-appointment', JSON.stringify(Object.fromEntries(data))); closeDrawer(); showToast('Appointment created · Confirmation queued'); e.currentTarget.reset(); });
+    let layerTrigger;
+    let selectedClient = '';
+    let weekOffset = 0;
+    const activeProviders = new Set(['ava','jules','theo']);
+    let virtualOnly = false;
+
+    const setLayerState = (open) => {
+      const shell = document.querySelector('[data-app-shell]');
+      if (open) shell?.setAttribute('inert',''); else shell?.removeAttribute('inert');
+      document.body.classList.toggle('layer-open', open);
+    };
+    const focusables = layer => [...layer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])')];
+    const openLayer = (layer, trigger) => {
+      layerTrigger = trigger;
+      layer?.classList.add('open');
+      setLayerState(true);
+      if (window.matchMedia('(min-width:721px)').matches) setTimeout(() => focusables(layer)[0]?.focus(),20);
+    };
+    const closeLayer = layer => {
+      layer?.classList.remove('open');
+      setLayerState(false);
+      layerTrigger?.focus();
+    };
+    const showToast = message => { if (!toast) return; toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); };
+    const openDrawer = trigger => openLayer(drawer, trigger);
+    newButton?.addEventListener('click', () => openDrawer(newButton));
+    document.querySelectorAll('[data-close-drawer]').forEach(el => el.addEventListener('click', () => closeLayer(drawer)));
+    document.querySelectorAll('[data-close-detail]').forEach(el => el.addEventListener('click', () => closeLayer(detail)));
+    drawer?.addEventListener('click', event => { if (event.target === drawer) closeLayer(drawer); });
+    detail?.addEventListener('click', event => { if (event.target === detail) closeLayer(detail); });
+    document.querySelector('#appointment-form')?.addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.currentTarget); localStorage.setItem('daymark-last-appointment', JSON.stringify(Object.fromEntries(data))); closeLayer(drawer); showToast('Appointment created · Confirmation queued'); event.currentTarget.reset(); });
+
     const appointmentButtons = document.querySelectorAll('.appointment, .agenda-item');
-    appointmentButtons.forEach(button => button.addEventListener('click', () => { document.querySelector('#detail-title').textContent = button.dataset.name; document.querySelector('#detail-time').textContent = `${button.dataset.time} · Wednesday, July 22`; document.querySelector('#detail-meta').textContent = button.dataset.meta; detail?.classList.add('open'); }));
-    document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommand(); } if (e.key === 'Escape') { closeCommand(); closeDrawer(); closeDetail(); } if (e.key.toLowerCase() === 'n' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName || '')) openDrawer(); });
+    appointmentButtons.forEach(button => button.addEventListener('click', () => {
+      selectedClient = button.dataset.name;
+      document.querySelector('#detail-title').textContent = button.dataset.name;
+      document.querySelector('#detail-time').textContent = `${button.dataset.time} · ${button.dataset.date}`;
+      document.querySelector('#detail-meta').textContent = button.dataset.meta;
+      openLayer(detail, button);
+    }));
+    document.querySelector('[data-reschedule]')?.addEventListener('click', event => {
+      closeLayer(detail);
+      const input = document.querySelector('#client-name');
+      if (input) input.value = selectedClient;
+      setTimeout(() => openDrawer(event.currentTarget), 20);
+    });
+
+    const applyFilters = () => appointmentButtons.forEach(button => {
+      const providerMatch = button.dataset.provider === 'all' || activeProviders.has(button.dataset.provider);
+      const virtualMatch = !virtualOnly || button.dataset.virtual === 'true';
+      button.hidden = !(providerMatch && virtualMatch);
+    });
+    document.querySelectorAll('[data-provider-filter]').forEach(button => button.addEventListener('click', () => {
+      const provider = button.dataset.providerFilter;
+      if (activeProviders.has(provider) && activeProviders.size > 1) activeProviders.delete(provider); else activeProviders.add(provider);
+      button.setAttribute('aria-pressed', String(activeProviders.has(provider)));
+      applyFilters();
+    }));
+    document.querySelector('[data-virtual-filter]')?.addEventListener('click', event => {
+      virtualOnly = !virtualOnly;
+      event.currentTarget.setAttribute('aria-pressed', String(virtualOnly));
+      applyFilters();
+    });
+
+    const baseMonday = new Date(2026, 6, 20);
+    const formatWeek = offset => {
+      const start = new Date(baseMonday); start.setDate(start.getDate() + offset * 7);
+      const end = new Date(start); end.setDate(end.getDate() + 4);
+      const month = new Intl.DateTimeFormat('en-US',{month:'long'}).format(start);
+      const endMonth = new Intl.DateTimeFormat('en-US',{month:'long'}).format(end);
+      const title = month === endMonth ? `${month} ${start.getDate()}—${end.getDate()}` : `${month} ${start.getDate()}—${endMonth} ${end.getDate()}`;
+      document.querySelector('[data-date-title]').textContent = title;
+      document.querySelector('[data-week-label]').textContent = offset === 0 ? 'Week 30 · Summer schedule' : `Week ${30 + offset} · Open schedule`;
+      document.querySelectorAll('[data-day-head]').forEach((head,index) => { const day = new Date(start); day.setDate(day.getDate()+index); head.querySelector('.daynum').textContent = day.getDate(); head.querySelector('.weekday').textContent = new Intl.DateTimeFormat('en-US',{weekday:'short'}).format(day); });
+      const empty = offset !== 0;
+      document.querySelectorAll('[data-calendar-content]').forEach(el => el.hidden = empty);
+      document.querySelector('[data-calendar-empty]').hidden = !empty;
+    };
+    document.querySelectorAll('[data-week-nav]').forEach(button => button.addEventListener('click', () => { weekOffset += button.dataset.weekNav === 'next' ? 1 : -1; formatWeek(weekOffset); }));
+    document.querySelector('#today-button')?.addEventListener('click', () => { weekOffset = 0; formatWeek(weekOffset); showToast('Returned to the active week'); });
+
     let dragged;
-    document.querySelectorAll('.appointment').forEach(card => card.addEventListener('dragstart', () => { dragged = card; }));
-    document.querySelectorAll('.day-column').forEach(col => { col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('dragover'); }); col.addEventListener('dragleave', () => col.classList.remove('dragover')); col.addEventListener('drop', e => { e.preventDefault(); col.classList.remove('dragover'); if (dragged) { const rect = col.getBoundingClientRect(); dragged.style.top = `${Math.max(0, Math.min(540, Math.round((e.clientY - rect.top) / 25) * 25))}px`; col.appendChild(dragged); showToast('Appointment moved · Client notification drafted'); } }); });
-    document.querySelector('#today-button')?.addEventListener('click', () => showToast('You are viewing the current week'));
-    document.querySelectorAll('.view-switch button').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.view-switch button').forEach(b => b.classList.remove('active')); button.classList.add('active'); showToast(`${button.textContent} view selected`); }));
+    document.querySelectorAll('.appointment').forEach(card => card.addEventListener('dragstart', () => { dragged = card; document.body.classList.add('is-dragging'); }));
+    document.querySelectorAll('.appointment').forEach(card => card.addEventListener('dragend', () => document.body.classList.remove('is-dragging')));
+    document.querySelectorAll('.day-column').forEach(col => { col.addEventListener('dragover', event => { event.preventDefault(); col.classList.add('dragover'); }); col.addEventListener('dragleave', () => col.classList.remove('dragover')); col.addEventListener('drop', event => { event.preventDefault(); col.classList.remove('dragover'); if (dragged) { const rect = col.getBoundingClientRect(); dragged.style.top = `${Math.max(0, Math.min(540, Math.round((event.clientY - rect.top) / 25) * 25))}px`; col.appendChild(dragged); showToast('Appointment moved · Client notification drafted'); } }); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { if (drawer?.classList.contains('open')) closeLayer(drawer); if (detail?.classList.contains('open')) closeLayer(detail); }
+      const openScope = document.querySelector('.drawer-backdrop.open [data-focus-scope]');
+      if (event.key === 'Tab' && openScope) { const items=focusables(openScope); const first=items[0], last=items[items.length-1]; if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();} else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();} }
+      if (event.key.toLowerCase() === 'n' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName || '')) openDrawer(newButton);
+    });
   </script>
 </Base>

@@ -27,14 +27,14 @@ const schema = {
     </section>
 
     <section class="booking-card" aria-label="Book an appointment">
-      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step active">1 · Visit</span><span class="progress-step">2 · Time</span><span class="progress-step">3 · Details</span></div>
+      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step active" aria-current="step">1 · Visit</span><span class="progress-step">2 · Time</span><span class="progress-step">3 · Details</span></div>
       <div class="booking-step active" data-step="1">
         <h2>What brings you in?</h2><p>Pick the visit that best matches what you need.</p>
         <div class="option-list">
-          <button class="option" data-service="Initial assessment" data-price="$145" data-duration="60 min"><span class="avatar" style="background:var(--moss-2)">PT</span><span><strong>Initial assessment</strong><span>Physiotherapy · 60 min</span></span><span class="price">$145</span></button>
-          <button class="option" data-service="Follow-up treatment" data-price="$95" data-duration="45 min"><span class="avatar" style="background:var(--sky)">FU</span><span><strong>Follow-up treatment</strong><span>Physiotherapy · 45 min</span></span><span class="price">$95</span></button>
-          <button class="option" data-service="Massage therapy" data-price="$120" data-duration="60 min"><span class="avatar" style="background:#f3e8bb">MT</span><span><strong>Massage therapy</strong><span>Therapeutic massage · 60 min</span></span><span class="price">$120</span></button>
-          <button class="option" data-service="Virtual check-in" data-price="$60" data-duration="30 min"><span class="avatar" style="background:var(--signal-soft)"><Icon name="video" /></span><span><strong>Virtual check-in</strong><span>Video visit · 30 min</span></span><span class="price">$60</span></button>
+          <button class="option" type="button" aria-pressed="false" data-service="Initial assessment" data-price="$145" data-duration="60 min"><span class="avatar" style="background:var(--moss-2)">PT</span><span><strong>Initial assessment</strong><span>Physiotherapy · 60 min</span></span><span class="price">$145</span></button>
+          <button class="option" type="button" aria-pressed="false" data-service="Follow-up treatment" data-price="$95" data-duration="45 min"><span class="avatar" style="background:var(--sky)">FU</span><span><strong>Follow-up treatment</strong><span>Physiotherapy · 45 min</span></span><span class="price">$95</span></button>
+          <button class="option" type="button" aria-pressed="false" data-service="Massage therapy" data-price="$120" data-duration="60 min"><span class="avatar" style="background:#f3e8bb">MT</span><span><strong>Massage therapy</strong><span>Therapeutic massage · 60 min</span></span><span class="price">$120</span></button>
+          <button class="option" type="button" aria-pressed="false" data-service="Virtual check-in" data-price="$60" data-duration="30 min"><span class="avatar" style="background:var(--signal-soft)"><Icon name="video" /></span><span><strong>Virtual check-in</strong><span>Video visit · 30 min</span></span><span class="price">$60</span></button>
         </div>
         <div class="booking-actions"><button class="btn btn-primary" data-next disabled>Choose a time <Icon name="chevronRight" /></button></div>
       </div>
@@ -42,10 +42,10 @@ const schema = {
       <div class="booking-step" data-step="2">
         <h2>Choose a time</h2><p>Times shown in Pacific time. Your selected provider is Ava Torres.</p>
         <div class="date-strip">
-          {['Mon|20','Tue|21','Wed|22','Thu|23','Fri|24'].map((d,i) => { const [name,num] = d.split('|'); return <button class:list={['date-option', i===2 && 'selected']} data-date={`${name}, July ${num}`}>{name}<span>{num}</span></button>; })}
+          {['Mon|20','Tue|21','Wed|22','Thu|23','Fri|24'].map((d,i) => { const [name,num] = d.split('|'); return <button class:list={['date-option', i===2 && 'selected']} type="button" aria-pressed={i===2 ? 'true' : 'false'} data-date={`${name}, July ${num}`}>{name}<span>{num}</span></button>; })}
         </div>
         <div class="eyebrow" style="margin-bottom:.7rem">Wednesday, July 22</div>
-        <div class="time-grid">{['8:30 AM','9:15 AM','10:30 AM','12:00 PM','2:15 PM','3:30 PM'].map(time => <button class="time-option" data-time={time}>{time}</button>)}</div>
+        <div class="time-grid">{['8:30 AM','9:15 AM','10:30 AM','12:00 PM','2:15 PM','3:30 PM'].map(time => <button class="time-option" type="button" aria-pressed="false" data-time={time}>{time}</button>)}</div>
         <div class="booking-actions"><button class="btn" data-back><Icon name="chevronLeft" />Back</button><button class="btn btn-primary" data-next disabled>Continue <Icon name="chevronRight" /></button></div>
       </div>
 
@@ -69,10 +69,10 @@ const schema = {
   <script>
     const state = { service: '', price: '', duration: '', date: 'Wed, July 22', time: '' };
     let current = 1;
-    const showStep = (step) => { current = step; document.querySelectorAll('.booking-step').forEach(el => el.classList.toggle('active', Number(el.dataset.step) === step)); document.querySelectorAll('.progress-step').forEach((el, i) => el.classList.toggle('active', i === Math.min(step - 1, 2))); document.querySelector('.booking-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    document.querySelectorAll('[data-service]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-service]').forEach(el => el.classList.remove('selected')); option.classList.add('selected'); state.service = option.dataset.service; state.price = option.dataset.price; state.duration = option.dataset.duration; document.querySelector('[data-step="1"] [data-next]').disabled = false; }));
-    document.querySelectorAll('[data-date]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-date]').forEach(el => el.classList.remove('selected')); option.classList.add('selected'); state.date = option.dataset.date; document.querySelector('[data-step="2"] .eyebrow').textContent = option.dataset.date; }));
-    document.querySelectorAll('[data-time]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-time]').forEach(el => el.classList.remove('selected')); option.classList.add('selected'); state.time = option.dataset.time; document.querySelector('[data-step="2"] [data-next]').disabled = false; }));
+    const showStep = (step) => { current = step; document.querySelectorAll('.booking-step').forEach(el => el.classList.toggle('active', Number(el.dataset.step) === step)); document.querySelectorAll('.progress-step').forEach((el, i) => { const active=i === Math.min(step - 1, 2); el.classList.toggle('active',active); if(active)el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current'); }); document.querySelector('.booking-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    document.querySelectorAll('[data-service]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-service]').forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed','false'); }); option.classList.add('selected'); option.setAttribute('aria-pressed','true'); state.service = option.dataset.service; state.price = option.dataset.price; state.duration = option.dataset.duration; document.querySelector('[data-step="1"] [data-next]').disabled = false; }));
+    document.querySelectorAll('[data-date]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-date]').forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed','false'); }); option.classList.add('selected'); option.setAttribute('aria-pressed','true'); state.date = option.dataset.date; document.querySelector('[data-step="2"] .eyebrow').textContent = option.dataset.date; }));
+    document.querySelectorAll('[data-time]').forEach(option => option.addEventListener('click', () => { document.querySelectorAll('[data-time]').forEach(el => { el.classList.remove('selected'); el.setAttribute('aria-pressed','false'); }); option.classList.add('selected'); option.setAttribute('aria-pressed','true'); state.time = option.dataset.time; document.querySelector('[data-step="2"] [data-next]').disabled = false; }));
     document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => showStep(current + 1)));
     document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => showStep(current - 1)));
     document.querySelector('#booking-form')?.addEventListener('submit', e => { e.preventDefault(); const form = Object.fromEntries(new FormData(e.currentTarget)); const booking = { ...state, ...form, id: `DM-${Date.now().toString().slice(-6)}` }; localStorage.setItem('daymark-booking', JSON.stringify(booking)); document.querySelector('#success-title').textContent = `See you ${state.date}.`; document.querySelector('#success-copy').textContent = `${state.service} at ${state.time}. Your confirmation and calendar invite are on the way.`; showStep(4); });

@@ -1,0 +1,133 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  active: 'calendar' | 'clients' | 'waitlist' | 'booking' | 'integrations' | 'insights' | 'settings';
+  title?: string;
+}
+
+const { active, title = 'Cedar Health Studio' } = Astro.props;
+const links = [
+  { id: 'calendar', label: 'Calendar', href: '/', icon: 'calendar', group: 'Workspace' },
+  { id: 'clients', label: 'Clients', href: '/clients', icon: 'users', group: 'Workspace' },
+  { id: 'waitlist', label: 'Waitlist', href: '/waitlist', icon: 'clock', group: 'Workspace' },
+  { id: 'booking', label: 'Online booking', href: '/booking-settings', icon: 'link', group: 'Workspace' },
+  { id: 'integrations', label: 'Integrations', href: '/integrations', icon: 'plug', group: 'Manage' },
+  { id: 'insights', label: 'Insights', href: '/insights', icon: 'chart', group: 'Manage' },
+  { id: 'settings', label: 'Settings', href: '/settings', icon: 'settings', group: 'Manage' },
+] as const;
+---
+<div class="app-shell" data-app-shell>
+  <aside class="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="Daymark home"><span class="brand-mark" aria-hidden="true"></span><span>daymark</span></a>
+    <nav class="nav-group">
+      {['Workspace', 'Manage'].map(group => <>
+        <span class="nav-label">{group}</span>
+        {links.filter(link => link.group === group).map(link => <a class:list={['nav-link', active === link.id && 'active']} href={link.href} aria-current={active === link.id ? 'page' : undefined}><Icon name={link.icon} /><span>{link.label}</span></a>)}
+      </>)}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="clinic-switch" aria-label="Current clinic: Cedar Health Studio">
+        <span class="avatar">CH</span><div><strong>Cedar Health</strong><span>Downtown studio</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="main-content">
+    <header class="topbar">
+      <button class="btn btn-icon btn-quiet mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" data-mobile-menu><Icon name="menu" /></button>
+      <div class="topbar-title"><span>Workspace</span><strong>{title}</strong></div>
+      <button class="btn search-trigger" type="button" data-global-search aria-label="Open search"><Icon name="search" /><span>Find a client or appointment</span><kbd>⌘ K</kbd></button>
+      <button class="btn btn-icon" type="button" aria-label="Open notifications" aria-expanded="false" data-notifications><Icon name="bell" /></button>
+      <span class="avatar" aria-label="Signed in as Morgan Lee">ML</span>
+      <div class="notification-popover" data-notification-popover hidden>
+        <div class="popover-head"><strong>Notifications</strong><span class="pill">2 new</span></div>
+        <a href="/waitlist"><span class="dot" style="color:var(--signal)"></span><span><strong>Waitlist match found</strong><small>Ruby can take the 3:30 PM opening.</small></span></a>
+        <a href="/clients"><span class="dot" style="color:var(--moss)"></span><span><strong>Intake form completed</strong><small>Maya Chen · Initial assessment</small></span></a>
+      </div>
+    </header>
+    <slot />
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    {links.slice(0,3).map(link => <a class:list={[active === link.id && 'active']} href={link.href} aria-current={active === link.id ? 'page' : undefined}><Icon name={link.icon} /><span>{link.label}</span></a>)}
+    <button type="button" data-mobile-more aria-label="Open more navigation"><Icon name="menu" /><span>More</span></button>
+  </nav>
+</div>
+
+<div class="mobile-nav-backdrop" id="mobile-navigation" data-mobile-navigation aria-hidden="true">
+  <div class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-label="Navigation">
+    <div class="drawer-head"><div><span class="eyebrow">Cedar Health</span><h2>Workspace</h2></div><button class="btn btn-icon" type="button" aria-label="Close navigation" data-close-mobile-nav><Icon name="close" /></button></div>
+    <nav>{links.map(link => <a class:list={['mobile-sheet-link', active === link.id && 'active']} href={link.href}><Icon name={link.icon} /><span>{link.label}</span>{active === link.id && <span class="pill">Current</span>}</a>)}</nav>
+    <a class="mobile-sheet-link public-preview" href="/book" target="_blank" rel="noopener"><Icon name="external" /><span>Preview public booking</span></a>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="global-command" role="dialog" aria-modal="true" aria-label="Search Daymark" data-global-command>
+  <div class="command-modal"><input class="command-input" placeholder="Search clients, appointments, or actions…" aria-label="Search" autocomplete="off" data-command-input /><div class="command-results"><a class="command-result" href="/clients"><span class="avatar" style="background:var(--sky)"><Icon name="users" /></span><span><strong>Find a client</strong><small>Search profiles and appointment history</small></span></a><a class="command-result" href="/waitlist"><span class="avatar" style="background:var(--signal-soft)"><Icon name="clock" /></span><span><strong>Review the waitlist</strong><small>Match clients to new openings</small></span></a><a class="command-result" href="/integrations"><span class="avatar" style="background:var(--moss-2)"><Icon name="plug" /></span><span><strong>Manage integrations</strong><small>Calendars, automations, and webhooks</small></span></a></div></div>
+</div>
+
+<script>
+  const mobileNav = document.querySelector('[data-mobile-navigation]');
+  const mobileTriggers = document.querySelectorAll('[data-mobile-menu], [data-mobile-more]');
+  const closeMobile = document.querySelector('[data-close-mobile-nav]');
+  const command = document.querySelector('[data-global-command]');
+  const searchTriggers = document.querySelectorAll('[data-global-search]');
+  const notificationTrigger = document.querySelector('[data-notifications]');
+  const notificationPopover = document.querySelector('[data-notification-popover]');
+  let returnFocus;
+
+  const setAppInert = (value) => {
+    const shell = document.querySelector('[data-app-shell]');
+    if (value) shell?.setAttribute('inert', ''); else shell?.removeAttribute('inert');
+    document.body.classList.toggle('layer-open', value);
+  };
+  const openMobile = (trigger) => {
+    returnFocus = trigger;
+    mobileNav?.classList.add('open');
+    mobileNav?.setAttribute('aria-hidden', 'false');
+    trigger?.setAttribute('aria-expanded', 'true');
+    setAppInert(true);
+    setTimeout(() => closeMobile?.focus(), 20);
+  };
+  const hideMobile = () => {
+    mobileNav?.classList.remove('open');
+    mobileNav?.setAttribute('aria-hidden', 'true');
+    mobileTriggers.forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
+    setAppInert(false);
+    returnFocus?.focus();
+  };
+  mobileTriggers.forEach(trigger => trigger.addEventListener('click', () => openMobile(trigger)));
+  closeMobile?.addEventListener('click', hideMobile);
+  mobileNav?.addEventListener('click', event => { if (event.target === mobileNav) hideMobile(); });
+
+  const openCommand = (trigger) => {
+    returnFocus = trigger;
+    command?.classList.add('open');
+    setAppInert(true);
+    if (window.matchMedia('(min-width: 721px)').matches) setTimeout(() => document.querySelector('[data-command-input]')?.focus(), 20);
+  };
+  const closeCommand = () => {
+    command?.classList.remove('open');
+    setAppInert(false);
+    returnFocus?.focus();
+  };
+  searchTriggers.forEach(trigger => trigger.addEventListener('click', () => openCommand(trigger)));
+  command?.addEventListener('click', event => { if (event.target === command) closeCommand(); });
+
+  notificationTrigger?.addEventListener('click', () => {
+    const opening = notificationPopover?.hidden;
+    if (notificationPopover) notificationPopover.hidden = !opening;
+    notificationTrigger.setAttribute('aria-expanded', String(Boolean(opening)));
+  });
+  document.addEventListener('click', event => {
+    if (!notificationPopover?.hidden && !notificationPopover.contains(event.target) && !notificationTrigger?.contains(event.target)) {
+      notificationPopover.hidden = true;
+      notificationTrigger?.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openCommand(searchTriggers[0]); }
+    if (event.key === 'Escape') { if (mobileNav?.classList.contains('open')) hideMobile(); if (command?.classList.contains('open')) closeCommand(); }
+  });
+</script>

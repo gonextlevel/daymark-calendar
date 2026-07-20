@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import StaffShell from '../components/StaffShell.astro';
+
+export function getStaticPaths() {
+  return ['clients','waitlist','insights','settings','booking-settings'].map(section => ({ params: { section } }));
+}
+
+const section = Astro.params.section ?? 'clients';
+const pages = {
+  clients: { active: 'clients', eyebrow: 'Client directory', title: 'People, not records.', description: 'Find the context your team needs without digging through disconnected screens.' },
+  waitlist: { active: 'waitlist', eyebrow: 'Smart waitlist', title: 'Turn openings into care.', description: 'Daymark surfaces the best matches when availability changes.' },
+  insights: { active: 'insights', eyebrow: 'Practice pulse', title: 'See what is changing.', description: 'A clear weekly view of capacity, demand, and patient follow-through.' },
+  settings: { active: 'settings', eyebrow: 'Workspace settings', title: 'Make Daymark yours.', description: 'Set scheduling defaults, communication preferences, and privacy behavior.' },
+  'booking-settings': { active: 'booking', eyebrow: 'Online booking', title: 'Your front door, refined.', description: 'Control the services clients can book and preview the public experience.' },
+} as const;
+const page = pages[section as keyof typeof pages];
+const title = `${page.title.replace('.', '')} | Daymark`;
+---
+<Base title={title} description={page.description}>
+  <StaffShell active={page.active}>
+    <header class="staff-page-head">
+      <div><span class="eyebrow">{page.eyebrow}</span><h1>{page.title}</h1><p class="date-sub">{page.description}</p></div>
+      {section === 'clients' && <a class="btn btn-primary" href="/?new=client"><Icon name="plus" />Schedule a new client</a>}
+      {section === 'booking-settings' && <a class="btn btn-primary" href="/book" target="_blank" rel="noopener"><Icon name="external" />Preview public page</a>}
+    </header>
+
+    {section === 'clients' && <div class="staff-content-grid">
+      <section class="settings-card"><span class="eyebrow">Active clients</span><p class="metric-big">1,284</p><p>34 visited this week</p></section>
+      <section class="settings-card"><span class="eyebrow">Forms outstanding</span><p class="metric-big">7</p><p>Automatic reminders queued</p></section>
+      <section class="settings-card"><span class="eyebrow">Needs follow-up</span><p class="metric-big">12</p><p>Based on care-plan timing</p></section>
+      <section class="settings-card wide"><div class="field" style="margin-bottom:1rem"><label for="client-search">Search clients</label><input id="client-search" type="search" placeholder="Search by name, phone, or email…" autocomplete="off" data-client-search /></div><div class="data-list" data-client-list>
+        {[['Maya Chen','maya@example.com','Last visit Jul 13','Initial assessment'],['Noah Williams','noah@example.com','Last visit Jul 20','Follow-up'],['Lena Ortiz','lena@example.com','Last visit Jun 28','Massage therapy'],['Ruby Thompson','ruby@example.com','Waitlist active','Chiropractic']].map(([name,email,status,service]) => <div class="data-row" data-client-row={name.toLowerCase()}><span><strong>{name}</strong><small>{email}</small></span><span><strong>{service}</strong><small>Primary service</small></span><span><strong>{status}</strong><small>Patient status</small></span><a class="btn" href={`/?client=${encodeURIComponent(name)}`}>View schedule</a></div>)}
+      </div><div class="empty-state" data-client-empty hidden>No clients match that search.</div></section>
+    </div>}
+
+    {section === 'waitlist' && <div class="staff-content-grid">
+      <section class="settings-card"><span class="eyebrow">Waiting</span><p class="metric-big">18</p><p>Across all providers</p></section>
+      <section class="settings-card"><span class="eyebrow">Open matches</span><p class="metric-big">3</p><p>Ready to contact</p></section>
+      <section class="settings-card"><span class="eyebrow">Filled this month</span><p class="metric-big">21</p><p>17 hours recovered</p></section>
+      <section class="settings-card wide"><h2>Best matches</h2><p>Ranked by service, provider preference, and requested time.</p><div class="data-list">
+        {[['Ruby Thompson','Chiropractic','Today · 3:30 PM','96% match'],['Derek Miles','Physio follow-up','Thu · 12:00 PM','91% match'],['Priya Shah','Massage therapy','Fri · 10:00 AM','88% match']].map(([name,service,time,match]) => <div class="data-row"><span><strong>{name}</strong><small>{service}</small></span><span><strong>{time}</strong><small>Available opening</small></span><span><strong>{match}</strong><small>Preference fit</small></span><button class="btn btn-primary" type="button" data-match-client>Offer opening</button></div>)}
+      </div></section>
+    </div>}
+
+    {section === 'insights' && <div class="staff-content-grid">
+      <section class="settings-card"><span class="eyebrow">Capacity</span><p class="metric-big">78%</p><p>+6% from last month</p></section>
+      <section class="settings-card"><span class="eyebrow">Rebooking</span><p class="metric-big">84%</p><p>Within recommended window</p></section>
+      <section class="settings-card"><span class="eyebrow">No-show rate</span><p class="metric-big">2.1%</p><p>Down 0.8 points</p></section>
+      <section class="settings-card two-thirds"><h2>Weekly visits</h2><p>Completed appointments over the last 8 weeks.</p><div class="chart-bars" aria-label="Weekly visits: 34, 38, 31, 43, 46, 42, 49, 52"><span style="height:56%"></span><span style="height:63%"></span><span style="height:51%"></span><span style="height:71%"></span><span style="height:77%"></span><span style="height:70%"></span><span style="height:82%"></span><span style="height:88%;background:var(--signal-soft);border-color:var(--signal)"></span></div></section>
+      <section class="settings-card"><h2>Demand signals</h2><p>Where clients are having trouble finding time.</p><div class="data-list"><div class="toggle-row"><span><strong>Tuesday evenings</strong><small>11 waitlist requests</small></span><span class="pill">High</span></div><div class="toggle-row"><span><strong>Massage 90</strong><small>8 waitlist requests</small></span><span class="pill">Rising</span></div><div class="toggle-row"><span><strong>Friday mornings</strong><small>3 waitlist requests</small></span><span class="pill">Stable</span></div></div></section>
+    </div>}
+
+    {section === 'settings' && <form class="staff-content-grid" data-settings-form>
+      <section class="settings-card two-thirds"><h2>Schedule behavior</h2><p>Defaults apply to new services and can be overridden by a provider.</p>
+        <label class="toggle-row"><span><strong>Protect a 10-minute buffer</strong><small>Keep providers from being booked back-to-back</small></span><span class="switch"><input type="checkbox" name="buffer" checked /><span aria-hidden="true"></span></span></label>
+        <label class="toggle-row"><span><strong>Offer cancelled times to the waitlist</strong><small>Rank matches automatically; staff approves outreach</small></span><span class="switch"><input type="checkbox" name="waitlist" checked /><span aria-hidden="true"></span></span></label>
+        <label class="toggle-row"><span><strong>Privacy mode on shared displays</strong><small>Show initials instead of full client names</small></span><span class="switch"><input type="checkbox" name="privacy" /><span aria-hidden="true"></span></span></label>
+      </section>
+      <section class="settings-card"><h2>Clinic details</h2><div class="form-grid"><div class="field"><label for="clinic-name">Clinic name</label><input id="clinic-name" name="clinicName" value="Cedar Health Studio" autocomplete="organization" /></div><div class="field"><label for="timezone">Timezone</label><select id="timezone" name="timezone"><option>Pacific time</option><option>Mountain time</option><option>Central time</option><option>Eastern time</option></select></div><button class="btn btn-primary" type="submit">Save settings</button></div></section>
+    </form>}
+
+    {section === 'booking-settings' && <div class="staff-content-grid">
+      <section class="settings-card two-thirds"><h2>Bookable services</h2><p>Changes update the public booking page immediately.</p>
+        {[['Initial assessment','60 min · $145',true],['Follow-up treatment','45 min · $95',true],['Massage therapy','60 min · $120',true],['Virtual check-in','30 min · $60',true]].map(([name,detail,checked]) => <label class="toggle-row"><span><strong>{name}</strong><small>{detail}</small></span><span class="switch"><input type="checkbox" checked={checked} data-booking-toggle /><span aria-hidden="true"></span></span></label>)}
+      </section>
+      <section class="settings-card"><h2>Share booking</h2><p>Use the hosted page or embed it on your website.</p><span class="eyebrow">Public link</span><div class="code-block">https://daymark-calendar.pages.dev/book<button class="copy-code" type="button" data-copy="https://daymark-calendar.pages.dev/book" aria-label="Copy public booking link"><Icon name="copy" size="sm" /></button></div><span class="eyebrow">Embed preview</span><div style="margin-top:.7rem"><a class="btn" href="/embed" target="_blank" rel="noopener"><Icon name="external" />Open widget</a></div></section>
+      <section class="settings-card wide"><h2>Booking guardrails</h2><p>These rules protect provider time while keeping booking easy for clients.</p><div class="settings-grid"><label class="toggle-row"><span><strong>Require 12 hours’ notice</strong><small>Prevents last-minute online bookings</small></span><span class="switch"><input type="checkbox" checked data-booking-toggle /><span aria-hidden="true"></span></span></label><label class="toggle-row"><span><strong>Collect a card for first visits</strong><small>Payment processor required</small></span><span class="switch"><input type="checkbox" data-booking-toggle /><span aria-hidden="true"></span></span></label></div></section>
+    </div>}
+  </StaffShell>
+  <div class="toast" data-page-toast role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.querySelector('[data-page-toast]');
+    const showToast = message => { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'),2200); };
+    const clientSearch = document.querySelector('[data-client-search]');
+    clientSearch?.addEventListener('input', () => { let matches=0; document.querySelectorAll('[data-client-row]').forEach(row => { const visible=row.dataset.clientRow.includes(clientSearch.value.toLowerCase()); row.hidden=!visible; if(visible)matches++; }); document.querySelector('[data-client-empty]').hidden=matches>0; });
+    document.querySelectorAll('[data-match-client]').forEach(button => button.addEventListener('click', () => { button.textContent='Opening offered'; button.disabled=true; showToast('Offer queued for client approval'); }));
+    document.querySelector('[data-settings-form]')?.addEventListener('submit', event => { event.preventDefault(); localStorage.setItem('daymark-settings',JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)))); showToast('Workspace settings saved'); });
+    document.querySelectorAll('[data-booking-toggle]').forEach(input => input.addEventListener('change', () => showToast('Booking availability updated')));
+    document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => { await navigator.clipboard.writeText(button.dataset.copy); showToast('Booking link copied'); }));
+  </script>
+</Base>

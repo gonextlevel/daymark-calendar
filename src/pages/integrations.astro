@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import StaffShell from '../components/StaffShell.astro';
 const breadcrumb = { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Calendar', item:'https://daymark-calendar.pages.dev/' },{ '@type':'ListItem', position:2, name:'Integrations', item:'https://daymark-calendar.pages.dev/integrations' }] };
 ---
-<Base title="Integrations & embed tools | Daymark" description="Connect Daymark to calendars, automation tools, websites, and webhook subscribers." schema={breadcrumb} bodyClass="public-shell">
-  <header class="public-nav"><a class="brand" href="/"><span class="brand-mark"></span><span>daymark</span></a><a class="btn" href="/"><Icon name="chevronLeft" />Back to calendar</a></header>
-  <main class="settings-shell" id="main-content">
-    <header class="settings-head"><div><span class="eyebrow">Open by design</span><h1>Connect your calendar<br/>to everything.</h1></div><a class="btn btn-primary" href="/book"><Icon name="external" />Preview booking page</a></header>
+<Base title="Integrations & embed tools | Daymark" description="Connect Daymark to calendars, automation tools, websites, and webhook subscribers." schema={breadcrumb}>
+  <StaffShell active="integrations">
+  <section class="settings-shell">
+    <header class="settings-head"><div><span class="eyebrow">Open by design</span><h1>Connect your calendar<br/>to everything.</h1></div><a class="btn btn-primary" href="/book" target="_blank" rel="noopener"><Icon name="external" />Preview booking page</a></header>
     <div class="settings-grid">
       <section class="settings-card">
         <h2>Calendar sync</h2><p>Two-way availability protection keeps personal and clinic time aligned.</p>
@@ -27,17 +28,18 @@ const breadcrumb = { '@context':'https://schema.org', '@type':'BreadcrumbList', 
       <section class="settings-card wide">
         <h2>Website booking</h2><p>Use the hosted link anywhere, or embed the responsive booking widget directly into a page.</p>
         <div class="form-grid two">
-          <div><span class="eyebrow">Hosted booking link</span><div class="code-block">https://daymark-calendar.pages.dev/book<button class="copy-code" data-copy="https://daymark-calendar.pages.dev/book" aria-label="Copy booking link"><Icon name="copy" size="sm" /></button></div><a href="/book" class="btn"><Icon name="external" />Open page</a></div>
-          <div><span class="eyebrow">Responsive embed</span><div class="code-block">&lt;iframe src="https://daymark-calendar.pages.dev/embed" title="Book an appointment" width="100%" height="680" loading="lazy"&gt;&lt;/iframe&gt;<button class="copy-code" data-copy='<iframe src="https://daymark-calendar.pages.dev/embed" title="Book an appointment" width="100%" height="680" loading="lazy"></iframe>' aria-label="Copy embed code"><Icon name="copy" size="sm" /></button></div><a href="/embed" class="btn"><Icon name="external" />Preview embed</a></div>
+          <div><span class="eyebrow">Hosted booking link</span><div class="code-block">https://daymark-calendar.pages.dev/book<button class="copy-code" data-copy="https://daymark-calendar.pages.dev/book" aria-label="Copy booking link"><Icon name="copy" size="sm" /></button></div><a href="/book" class="btn" target="_blank" rel="noopener"><Icon name="external" />Open public page</a></div>
+          <div><span class="eyebrow">Responsive embed</span><div class="code-block">&lt;iframe src="https://daymark-calendar.pages.dev/embed" title="Book an appointment" width="100%" height="680" loading="lazy"&gt;&lt;/iframe&gt;<button class="copy-code" data-copy='<iframe src="https://daymark-calendar.pages.dev/embed" title="Book an appointment" width="100%" height="680" loading="lazy"></iframe>' aria-label="Copy embed code"><Icon name="copy" size="sm" /></button></div><a href="/embed" class="btn" target="_blank" rel="noopener"><Icon name="external" />Preview embed</a></div>
         </div>
       </section>
       <section class="settings-card wide">
         <h2>Webhooks</h2><p>Receive signed HTTPS payloads in real time. Compatible with REST endpoints, serverless functions, Zapier catch hooks, and automation platforms.</p>
-        <form id="webhook-form" class="form-grid two" style="align-items:end"><div class="field"><label for="webhook-url">Endpoint URL</label><input id="webhook-url" type="url" placeholder="https://api.yourclinic.com/daymark" required /></div><button class="btn btn-primary" type="submit">Add endpoint</button></form>
+        <form id="webhook-form" class="form-grid two" style="align-items:end"><div class="field"><label for="webhook-url">Endpoint URL</label><input id="webhook-url" name="webhookURL" type="url" placeholder="https://api.yourclinic.com/daymark…" autocomplete="off" required /></div><button class="btn btn-primary" type="submit">Add endpoint</button></form>
         <div class="event-pills" style="margin-top:1rem"><span class="pill">appointment.created</span><span class="pill">appointment.updated</span><span class="pill">appointment.cancelled</span><span class="pill">client.created</span><span class="pill">waitlist.matched</span><span class="pill">payment.completed</span></div>
       </section>
     </div>
-  </main>
+  </section>
+  </StaffShell>
   <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
   <script>
     const toast = document.querySelector('#toast');
